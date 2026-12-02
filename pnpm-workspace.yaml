@@ -14,7 +14,7 @@ minimumReleaseAgeExclude:
 catalog:
   # Better Auth のパッケージは同じ版で出る。package.json の `@better-auth/passkey`・`auth` と同じ版にそろえる
   # （ずれると、それぞれが求める better-call の版が食い違い、`pnpm peers check` で止まる）
-  better-auth: ^1.7.22
+  better-auth: ^1.7.29
   # Vite+ の版。`vite` は Vite+ に入っている Vite（vite-plus-core）に置き換える。
   # `vite` は vite-plus が求める vite-plus-core の版にそろえる。2 つの版の番号は別々で、vite-plus-core は
   # 中の Vite の版を表す（8.3.8001 は Vite 8.3.8）。`pnpm view vite-plus@<版> dependencies.vite` で確かめる
