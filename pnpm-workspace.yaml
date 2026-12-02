@@ -16,17 +16,13 @@ catalog:
   # （ずれると、それぞれが求める better-call の版が食い違い、`pnpm peers check` で止まる）
   better-auth: ^1.7.29
   # Vite+ の版。`vite` は Vite+ に入っている Vite（vite-plus-core）に置き換える。
-  # 2 つは必ず同じ版にそろえる（上げるときは `vp migrate` を使う）
-  vite: npm:@voidzero-dev/vite-plus-core@1.6.0
-  vite-plus: 1.6.0
+  # `vite` は vite-plus が求める vite-plus-core の版にそろえる。2 つの版の番号は別々で、vite-plus-core は
+  # 中の Vite の版を表す（8.3.8001 は Vite 8.3.8）。`pnpm view vite-plus@<版> dependencies.vite` で確かめる
+  # （上げるときは `vp migrate` を使う。Dependabot は vite-plus だけを上げるので、この行は手で直す）
+  vite: npm:@voidzero-dev/vite-plus-core@8.3.8001
+  vite-plus: 1.8.0
 overrides:
   better-auth: "catalog:"
   # React Router・Cloudflare・Tailwind の Vite プラグインが読む `vite` も、Vite+ の Vite にそろえる。
   # Vite が 2 つ入ると、プラグインと Vite+ で別の Vite を見てしまうため
   vite@*: "catalog:"
-# プラグインが求める `vite` の版の範囲に、vite-plus-core の版（1.x）は入らない。その警告を出さない
-peerDependencyRules:
-  allowAny:
-    - vite
-  allowedVersions:
-    vite: "*"
