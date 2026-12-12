@@ -20,7 +20,7 @@ catalog:
   # 中の Vite の版を表す（8.3.8001 は Vite 8.3.8）。`pnpm view vite-plus@<版> dependencies.vite` で確かめる
   # （上げるときは `vp migrate` を使う。Dependabot は vite-plus だけを上げるので、この行は手で直す）
   vite: npm:@voidzero-dev/vite-plus-core@8.3.8001
-  vite-plus: 1.8.0
+  vite-plus: 1.10.0
 overrides:
   better-auth: "catalog:"
   # React Router・Cloudflare・Tailwind の Vite プラグインが読む `vite` も、Vite+ の Vite にそろえる。
