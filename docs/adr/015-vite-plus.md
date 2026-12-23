@@ -72,7 +72,7 @@ Issue #246 を受けて決める。
 
 ### 5. pnpm を 12 に上げ、版を package.json に書く
 
-- `package.json` の `devEngines.packageManager` に `12.15.0` を書く。版を上げるときは、ここを書き換えて `pnpm install` する。
+- `package.json` の `devEngines.packageManager` に決まった版（導入したときは `12.15.0`）を書く。版を上げるときは、ここを書き換えて `pnpm install` する。
   pnpm は使う版を `pnpm-lock.yaml` の先頭にも書き、別の版の pnpm で動かしても、その版を落として切り替える（`onFail: download`）。
   Vite+ の `vp install` もこの版を使う。
 - 範囲（`^12.15.0`）ではなく、決まった版を書く。範囲にすると、CI で入れる pnpm（範囲の中の最新の 12.16.0）と、
